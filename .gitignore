@@ -1,3 +1,10 @@
 .Rproj.user
 .Rhistory
 .RData
+.Rdata
+.DS_Store
+inst/doc
+docs/
+*.tar.gz
+ptbreg.Rcheck/
+paper/output/

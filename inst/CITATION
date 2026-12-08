@@ -1,0 +1,18 @@
+bibentry(
+  bibtype = "Article",
+  title = "A Perturbation Method for Inference on Regularized Regression Estimates",
+  author = c(person("Jessica", "Minnier"), person("Lu", "Tian"),
+             person("Tianxi", "Cai")),
+  journal = "Journal of the American Statistical Association",
+  year = "2011",
+  volume = "106",
+  number = "496",
+  pages = "1371--1382",
+  doi = "10.1198/jasa.2011.tm10382",
+  textVersion = paste(
+    "Minnier, J., Tian, L. and Cai, T. (2011).",
+    "A perturbation method for inference on regularized regression estimates.",
+    "Journal of the American Statistical Association, 106(496), 1371-1382.",
+    "doi:10.1198/jasa.2011.tm10382"
+  )
+)
