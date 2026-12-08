@@ -36,12 +36,6 @@ weights.
 
 set.seed(103)
 pf <- ptb_alasso(x, y, B = 500)
-#> Warning in .resolve_control(control = control, nvars = nvars, deprecated =
-#> list(thresh = if (!missing(thresh)) thresh, : Passing 'thresh' to glmnet() is
-#> deprecated. Use control = list(thresh = ...) instead.
-#> Warning in .resolve_control(control = control, nvars = nvars, deprecated =
-#> list(thresh = if (!missing(thresh)) thresh, : Passing 'maxit' to glmnet() is
-#> deprecated. Use control = list(maxit = ...) instead.
 pf$fit$lambda
 #> [1] 0.5608606
 pf$fit$df
@@ -105,7 +99,7 @@ head(s$coefficients[order(-abs(s$coefficients$estimate)), ], 12)
 #> P32  0.7653135  0.7849996 0.17798128 0.17010618 0.000    0.4164766    1.1141504
 #> P10  0.7180841  0.7144724 0.07955935 0.08068862 0.000    0.5621506    0.8740176
 #> P33  0.6630898  0.6814205 0.10969980 0.09986643 0.000    0.4480821    0.8780975
-#> P50  0.6478414  0.6978520 0.26297926 0.15031163 0.018    0.1324115    1.1632713
+#> P50  0.6478414  0.6978520 0.26297926 0.15031163 0.018    0.1324115    1.1632712
 #> P90  0.6446857  0.6592301 0.09085512 0.07778111 0.000    0.4666130    0.8227585
 #> P48  0.6376946  0.6936723 0.18716902 0.15536719 0.006    0.2708501    1.0045392
 #> P46  0.4990758  0.4969266 0.08226502 0.07393725 0.000    0.3378393    0.6603123

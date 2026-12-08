@@ -93,12 +93,6 @@ In each perturbation both the initial estimate and
 are recomputed.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ptb_alasso.html">ptb_alasso</a></span><span class="op">(</span><span class="va">dat</span><span class="op">$</span><span class="va">x</span>, <span class="va">dat</span><span class="op">$</span><span class="va">y</span>, B <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in .resolve_control(control = control, nvars = nvars, deprecated =</span></span>
-<span><span class="co">#&gt; list(thresh = if (!missing(thresh)) thresh, : Passing 'thresh' to glmnet() is</span></span>
-<span><span class="co">#&gt; deprecated. Use control = list(thresh = ...) instead.</span></span>
-<span><span class="co">#&gt; Warning in .resolve_control(control = control, nvars = nvars, deprecated =</span></span>
-<span><span class="co">#&gt; list(thresh = if (!missing(thresh)) thresh, : Passing 'maxit' to glmnet() is</span></span>
-<span><span class="co">#&gt; deprecated. Use control = list(maxit = ...) instead.</span></span>
 <span><span class="va">pf</span></span>
 <span><span class="co">#&gt; Perturbation inference for the adaptive lasso</span></span>
 <span><span class="co">#&gt;   Call: ptb_alasso(x = dat$x, y = dat$y, B = 500)</span></span>

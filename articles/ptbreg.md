@@ -37,12 +37,6 @@ both the initial estimate and $`\lambda`$ are recomputed.
 ``` r
 
 pf <- ptb_alasso(dat$x, dat$y, B = 500)
-#> Warning in .resolve_control(control = control, nvars = nvars, deprecated =
-#> list(thresh = if (!missing(thresh)) thresh, : Passing 'thresh' to glmnet() is
-#> deprecated. Use control = list(thresh = ...) instead.
-#> Warning in .resolve_control(control = control, nvars = nvars, deprecated =
-#> list(thresh = if (!missing(thresh)) thresh, : Passing 'maxit' to glmnet() is
-#> deprecated. Use control = list(maxit = ...) instead.
 pf
 #> Perturbation inference for the adaptive lasso
 #>   Call: ptb_alasso(x = dat$x, y = dat$y, B = 500)

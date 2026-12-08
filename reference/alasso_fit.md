@@ -202,8 +202,6 @@ for perturbation inference built on this fit.
 set.seed(1)
 dat <- simulate_lm_data(n = 200, beta = c(1, 1, 0.5, 0.5, rep(0, 6)))
 fit <- alasso_fit(dat$x, dat$y)
-#> Warning: Passing 'thresh' to glmnet() is deprecated. Use control = list(thresh = ...) instead.
-#> Warning: Passing 'maxit' to glmnet() is deprecated. Use control = list(maxit = ...) instead.
 fit
 #> Adaptive lasso fit (gaussian, ols initial estimate)
 #>   n = 200  p = 10  nonzero = 5 
