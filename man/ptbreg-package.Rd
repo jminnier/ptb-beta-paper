@@ -42,6 +42,7 @@ Statistical Association}, 106(496), 1371-1382.
 Useful links:
 \itemize{
   \item \url{https://github.com/jminnier/ptb-beta-paper}
+  \item \url{https://jminnier.github.io/ptb-beta-paper/}
   \item Report bugs at \url{https://github.com/jminnier/ptb-beta-paper/issues}
 }
 
