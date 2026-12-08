@@ -1,0 +1,26 @@
+url: https://jminnier.github.io/ptb-beta-paper/
+template:
+  bootstrap: 5
+reference:
+  - title: Perturbation inference
+    contents:
+      - ptb_alasso
+      - confint.ptbreg
+      - simultaneous_cr
+      - bias_correct
+      - ptbreg-methods
+      - plot.ptbreg
+  - title: Building blocks
+    contents:
+      - alasso_fit
+      - p0_thresholds
+      - asym_se
+  - title: Data and simulation
+    contents:
+      - hiv_apv
+      - simulate_lm_data
+articles:
+  - title: Articles
+    contents:
+      - ptbreg
+      - hiv-example
