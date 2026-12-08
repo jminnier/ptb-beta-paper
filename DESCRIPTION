@@ -18,7 +18,7 @@ Description: Confidence regions for adaptive lasso (ALASSO) regression
     simultaneous confidence regions and a bias-corrected estimator.
 License: GPL (>= 3)
 URL: https://github.com/jminnier/ptb-beta-paper,
-    https://jminnier.github.io/ptb-beta-paper/
+    https://jessicaminnier.com/ptb-beta-paper/
 BugReports: https://github.com/jminnier/ptb-beta-paper/issues
 Depends:
     R (>= 4.1.0)
