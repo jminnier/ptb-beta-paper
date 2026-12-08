@@ -1,3 +1,9 @@
+# ptbreg (development version)
+
+* Pass glmnet's convergence settings through `control = list(...)` on
+  glmnet >= 5.0, which removes its deprecation warnings for `thresh` and
+  `maxit`. Older glmnet versions still get them as direct arguments.
+
 # ptbreg 0.1.0
 
 * First release as an R package. Replaces the 2016 replication scripts, which

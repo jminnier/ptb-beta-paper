@@ -185,12 +185,8 @@ alasso_fit <- function(x, y, weights = NULL, family = "gaussian",
   }
   lambda_grid <- exp(seq(log(lambda_max), log(lambda_max * lambda_min_ratio),
                          length.out = nlambda))
-  gfit <- glmnet::glmnet(
-    xs, yc, family = "gaussian", weights = w, alpha = 1,
-    lambda = .lambda_to_glmnet(lambda_grid, sum_w),
-    standardize = FALSE, intercept = FALSE, thresh = thresh,
-    maxit = 1e6
-  )
+  gfit <- .glmnet_fit(xs, yc, w, .lambda_to_glmnet(lambda_grid, sum_w),
+                      thresh = thresh, maxit = 1e6)
   # Back-transform to the original coefficient scale: beta_j = b_j * |beta_init_j|.
   bpath <- as.matrix(gfit$beta) * scale_j
   lambda_grid <- .lambda_from_glmnet(gfit$lambda, sum_w)
@@ -224,6 +220,22 @@ alasso_fit <- function(x, y, weights = NULL, family = "gaussian",
   }
   class(out) <- "alasso_fit"
   out
+}
+
+# Lasso path for the rescaled design, without intercept or standardization.
+# glmnet >= 5.0 takes the convergence settings through `control = list(...)`
+# and warns when `thresh` / `maxit` are passed directly; glmnet 4.x has no
+# `control` argument. Pass them whichever way the installed version expects.
+.glmnet_fit <- function(x, y, w, lambda, thresh, maxit) {
+  args <- list(x = x, y = y, family = "gaussian", weights = w, alpha = 1,
+               lambda = lambda, standardize = FALSE, intercept = FALSE)
+  if ("control" %in% names(formals(glmnet::glmnet))) {
+    args$control <- list(thresh = thresh, maxit = maxit)
+  } else {
+    args$thresh <- thresh
+    args$maxit <- maxit
+  }
+  do.call(glmnet::glmnet, args)
 }
 
 # Convert lambda on scale (*) to glmnet's scale and back (see header comment).
