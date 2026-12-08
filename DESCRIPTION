@@ -3,7 +3,8 @@ Type: Package
 Title: Perturbation Inference for Regularized Regression Estimates
 Version: 0.1.0
 Authors@R: c(
-    person("Jessica", "Minnier", , "minnier@ohsu.edu", role = c("aut", "cre")),
+    person("Jessica", "Minnier", , "minnier@ohsu.edu", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-3527-2757")),
     person("Lu", "Tian", role = "ctb"),
     person("Tianxi", "Cai", role = "ctb")
   )

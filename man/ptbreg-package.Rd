@@ -48,7 +48,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Jessica Minnier \email{minnier@ohsu.edu}
+\strong{Maintainer}: Jessica Minnier \email{minnier@ohsu.edu} (\href{https://orcid.org/0000-0002-3527-2757}{ORCID})
 
 Other contributors:
 \itemize{
