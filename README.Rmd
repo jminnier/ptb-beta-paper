@@ -1,0 +1,65 @@
+---
+output: github_document
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.path = "man/figures/README-", out.width = "80%")
+```
+
+# ptbreg
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/jminnier/ptb-beta-paper/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jminnier/ptb-beta-paper/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+**ptbreg** gives confidence regions for adaptive lasso regression
+coefficients using the perturbation resampling method of
+
+> Minnier, J., Tian, L. and Cai, T. (2011). A perturbation method for
+> inference on regularized regression estimates. *Journal of the American
+> Statistical Association*, 106(496), 1371–1382.
+> [doi:10.1198/jasa.2011.tm10382](https://doi.org/10.1198/jasa.2011.tm10382)
+
+The adaptive lasso sets some coefficients exactly to zero, so the standard
+sandwich standard error is zero for every dropped variable. The perturbation
+method refits the model on randomly reweighted data, re-tuning the penalty by
+BIC each time. The resulting draws approximate the full sampling distribution,
+including its point mass at zero, and give normal, quantile and highest
+density regions that can contain the point zero, plus simultaneous regions and
+a bias correction.
+
+## Installation
+
+```r
+# install.packages("remotes")
+remotes::install_github("jminnier/ptb-beta-paper", build_vignettes = TRUE)
+```
+
+## Example
+
+```{r example}
+library(ptbreg)
+
+set.seed(2011)
+dat <- simulate_lm_data(n = 200, beta = c(1, 1, 0.5, 0.5, rep(0, 6)), rho = 0.2)
+pf <- ptb_alasso(dat$x, dat$y, B = 500)
+summary(pf)
+```
+
+```{r plot, fig.height = 4.5, fig.width = 6.5, fig.alt = "Normal and HDR confidence regions for ten simulated coefficients; x1 to x4 exclude zero and the noise coefficients are the point zero."}
+plot(pf, simultaneous = TRUE)
+```
+
+See `vignette("ptbreg")` for a tour and `vignette("hiv-example")` for the HIV
+drug resistance analysis from the paper.
+
+## Paper replication code
+
+The original 2016 scripts are in [`paper/original-2016/`](paper/original-2016/)
+(tag `v0.0-paper-scripts-2016`). Updated scripts that use the package are in
+[`paper/`](paper/); see [`paper/README.md`](paper/README.md).
+
+## License
+
+GPL (>= 3); see [LICENSE.md](LICENSE.md). Copyright (C) 2010–2026 Jessica Minnier.

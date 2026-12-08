@@ -1,0 +1,138 @@
+---
+title: "Getting started with ptbreg"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with ptbreg}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5,
+                      fig.height = 4.5)
+```
+
+The adaptive lasso (ALASSO) selects variables by setting some coefficients
+exactly to zero. That makes inference hard: the sampling distribution of each
+estimate has a point mass at zero, and the usual sandwich standard error is
+zero for every coefficient that was dropped. **ptbreg** implements the
+perturbation method of Minnier, Tian and Cai (2011), which approximates the
+whole sampling distribution, point mass included, and turns it into confidence
+regions.
+
+```{r}
+library(ptbreg)
+```
+
+## Simulated data
+
+We use the design from Section 3 of the paper: two large effects, two moderate
+effects and six noise variables, with correlated normal predictors.
+
+```{r}
+set.seed(2011)
+beta0 <- c(1, 1, 0.5, 0.5, rep(0, 6))
+dat <- simulate_lm_data(n = 200, beta = beta0, rho = 0.2, sigma = 1)
+```
+
+## Fitting
+
+`ptb_alasso()` fits the ALASSO with an OLS initial estimate and a BIC-selected
+tuning parameter, then repeats the fit `B` times on data reweighted by
+independent standard exponential weights $G_i$. In each perturbation both the
+initial estimate and $\lambda$ are recomputed.
+
+```{r}
+pf <- ptb_alasso(dat$x, dat$y, B = 500)
+pf
+```
+
+`p0` is $\hat P_{0j}$, the proportion of perturbed estimates that are exactly
+zero. The noise variables have large $\hat P_{0j}$; the signals have values
+near zero. The thresholds $\hat p_{low}$ and $\hat p_{high}$ decide how this
+point mass enters the regions.
+
+## Confidence regions
+
+`summary()` reports the normal and highest density regions (HDR) together with
+the sandwich standard error for comparison:
+
+```{r}
+summary(pf)
+```
+
+`confint()` returns a data frame with one row per interval. An HDR region can
+be a union of an interval and the point $\{0\}$, which shows up as a row with
+`lower = upper = 0`:
+
+```{r}
+ci <- confint(pf, type = "hdr")
+ci[ci$term %in% c("x3", "x4", "x5"), ]
+```
+
+Other types are `"normal"`, `"quantile"`, `"ols"` (the unregularized
+comparison) and `"asym"` (the sandwich interval):
+
+```{r}
+confint(pf, parm = c("x1", "x4"), type = "quantile")
+confint(pf, parm = c("x1", "x4"), type = "asym")
+```
+
+## Simultaneous regions
+
+To cover all coefficients at once, `simultaneous_cr()` widens the normal
+regions by the $(1-\alpha)$ quantile $\gamma_\alpha$ of the maximum
+standardized deviation over the coefficients that are not set to $\{0\}$:
+
+```{r}
+sim <- simultaneous_cr(pf)
+attr(sim, "gamma")
+sim[!duplicated(sim$term), c("term", "lower", "upper", "contains_zero")]
+```
+
+`type = "simhdr"` gives HDR regions at the marginal level
+$1-\alpha_s$, with $\alpha_s = 2\{1-\Phi(\gamma_\alpha)\}$.
+
+## Plot
+
+```{r, fig.alt = "Normal and HDR confidence regions for each simulated coefficient, with shaded rows for coefficients whose simultaneous region excludes zero."}
+plot(pf, simultaneous = TRUE)
+```
+
+Each row shows the normal and HDR regions; open diamonds are the isolated
+point $\{0\}$, and shaded rows are coefficients whose simultaneous region
+excludes zero.
+
+## Bias correction
+
+The ALASSO shrinks moderate effects towards zero in finite samples.
+`bias_correct()` estimates this bias from the perturbation draws
+(Appendix A.3 of the paper):
+
+```{r}
+bias_correct(pf)
+```
+
+## Parallel computing
+
+Perturbations are independent, so they can be run in parallel with the
+**future** framework:
+
+```{r, eval = FALSE}
+future::plan("multisession", workers = 4)
+set.seed(1)
+pf <- ptb_alasso(dat$x, dat$y, B = 500, parallel = TRUE)
+```
+
+## Scale of $\lambda$
+
+`lambda` is reported on the scale of the objective
+$\tfrac12\sum_i (y_i - \alpha - x_i^\top\beta)^2 + \lambda\sum_j |\beta_j|/|\tilde\beta_j|$,
+the scale of the BIC and the thresholds in the paper's appendix and the scale
+reported by the **lars** package. See `?alasso_fit` for details.
+
+## Reference
+
+Minnier, J., Tian, L. and Cai, T. (2011). A perturbation method for inference
+on regularized regression estimates. *Journal of the American Statistical
+Association*, 106(496), 1371--1382. <https://doi.org/10.1198/jasa.2011.tm10382>
