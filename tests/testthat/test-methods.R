@@ -1,0 +1,30 @@
+test_that("print, summary and plot work on a real fit", {
+  set.seed(5)
+  d <- simulate_lm_data(150, c(1, 0.5, 0, 0))
+  pf <- ptb_alasso(d$x, d$y, B = 40)
+  expect_output(print(pf), "Perturbation inference")
+  s <- summary(pf)
+  expect_s3_class(s, "summary.ptbreg")
+  expect_equal(rownames(s$coefficients), paste0("x", 1:4))
+  expect_output(print(s), "HDR region excludes 0")
+  expect_equal(unname(coef(pf)[-1]), unname(pf$coefficients))
+  pdf(NULL)
+  on.exit(dev.off())
+  regs <- plot(pf, simultaneous = TRUE)
+  expect_true(all(c("normal", "hdr") %in% regs$type))
+  expect_silent(plot(pf, types = "quantile", parm = 1:2))
+})
+
+test_that("simulate_lm_data has the requested correlation", {
+  set.seed(6)
+  d <- simulate_lm_data(20000, rep(0, 3), rho = 0.5)
+  expect_equal(cor(d$x)[1, 2], 0.5, tolerance = 0.03)
+  expect_equal(var(d$x[, 1]), 1, tolerance = 0.03)
+  expect_error(simulate_lm_data(10, 1, rho = 1), "rho")
+})
+
+test_that("hiv_apv data set", {
+  expect_equal(dim(hiv_apv), c(702L, 80L))
+  expect_true(all(unlist(hiv_apv[-1]) %in% 0:1))
+  expect_equal(sum(colMeans(hiv_apv[-1]) >= 0.005), 64)
+})
