@@ -28,7 +28,7 @@ dat <- simulate_lm_data(n = 200, beta = beta0, rho = 0.2, sigma = 1)
 
 ## Fitting
 
-[`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md)
+[`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md)
 fits the ALASSO with an OLS initial estimate and a BIC-selected tuning
 parameter, then repeats the fit `B` times on data reweighted by
 independent standard exponential weights $`G_i`$. In each perturbation
@@ -142,7 +142,7 @@ confint(pf, parm = c("x1", "x4"), type = "asym")
 ## Simultaneous regions
 
 To cover all coefficients at once,
-[`simultaneous_cr()`](https://jminnier.github.io/ptb-beta-paper/reference/simultaneous_cr.md)
+[`simultaneous_cr()`](https://jessicaminnier.com/ptb-beta-paper/reference/simultaneous_cr.md)
 widens the normal regions by the $`(1-\alpha)`$ quantile
 $`\gamma_\alpha`$ of the maximum standardized deviation over the
 coefficients that are not set to $`\{0\}`$:
@@ -187,7 +187,7 @@ simultaneous region excludes zero.
 ## Bias correction
 
 The ALASSO shrinks moderate effects towards zero in finite samples.
-[`bias_correct()`](https://jminnier.github.io/ptb-beta-paper/reference/bias_correct.md)
+[`bias_correct()`](https://jessicaminnier.com/ptb-beta-paper/reference/bias_correct.md)
 estimates this bias from the perturbation draws (Appendix A.3 of the
 paper):
 
@@ -225,7 +225,7 @@ pf <- ptb_alasso(dat$x, dat$y, B = 500, parallel = TRUE)
 $`\tfrac12\sum_i (y_i - \alpha - x_i^\top\beta)^2 + \lambda\sum_j |\beta_j|/|\tilde\beta_j|`$,
 the scale of the BIC and the thresholds in the paper’s appendix and the
 scale reported by the **lars** package. See
-[`?alasso_fit`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md)
+[`?alasso_fit`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md)
 for details.
 
 ## Reference

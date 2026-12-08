@@ -74,21 +74,21 @@ to x4 exclude zero and the noise coefficients are the point
 zero.](reference/figures/README-plot-1.png)
 
 See
-[`vignette("ptbreg")`](https://jminnier.github.io/ptb-beta-paper/articles/ptbreg.md)
+[`vignette("ptbreg")`](https://jessicaminnier.com/ptb-beta-paper/articles/ptbreg.md)
 for a tour and
-[`vignette("hiv-example")`](https://jminnier.github.io/ptb-beta-paper/articles/hiv-example.md)
+[`vignette("hiv-example")`](https://jessicaminnier.com/ptb-beta-paper/articles/hiv-example.md)
 for the HIV drug resistance analysis from the paper.
 
 ## Paper replication code
 
 The original 2016 scripts are in
-[`paper/original-2016/`](https://jminnier.github.io/ptb-beta-paper/paper/original-2016/)
+[`paper/original-2016/`](https://jessicaminnier.com/ptb-beta-paper/paper/original-2016/)
 (tag `v0.0-paper-scripts-2016`). Updated scripts that use the package
-are in [`paper/`](https://jminnier.github.io/ptb-beta-paper/paper/); see
-[`paper/README.md`](https://jminnier.github.io/ptb-beta-paper/paper/README.md).
+are in [`paper/`](https://jessicaminnier.com/ptb-beta-paper/paper/); see
+[`paper/README.md`](https://jessicaminnier.com/ptb-beta-paper/paper/README.md).
 
 ## License
 
 GPL (\>= 3); see
-[LICENSE.md](https://jminnier.github.io/ptb-beta-paper/LICENSE.md).
+[LICENSE.md](https://jessicaminnier.com/ptb-beta-paper/LICENSE.md).
 Copyright (C) 2010–2026 Jessica Minnier.

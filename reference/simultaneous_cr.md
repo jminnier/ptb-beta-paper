@@ -15,7 +15,7 @@ simultaneous_cr(object, level = 0.95, type = c("sim", "simhdr", "simols"))
 - object:
 
   A `"ptbreg"` object from
-  [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md).
+  [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md).
 
 - level:
 
@@ -28,7 +28,7 @@ simultaneous_cr(object, level = 0.95, type = c("sim", "simhdr", "simols"))
 ## Value
 
 A data frame in the format of
-[`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md),
+[`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md),
 with attributes `gamma` (\\\gamma\_\alpha\\), `alpha_s` (for `"simhdr"`)
 and `active` (names of the coefficients in \\\hat A^\*\\).
 
@@ -49,7 +49,7 @@ A^\*}\|\hat\beta^\*\_{jm}-\hat\beta_j\|/\hat\sigma^\*\_j\\.
 - `"simhdr"`:
 
   CR\\^{SimHDR}\\: the per-coefficient HDR regions of
-  [`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md)
+  [`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md)
   at level \\1-\alpha_s\\, where \\\alpha_s =
   2\\1-\Phi(\gamma\_\alpha)\\\\.
 

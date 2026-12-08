@@ -33,7 +33,7 @@ is imported by `data-raw/hiv_apv.R` in the source repository.
 In the paper the outcome is `log(APV)` and the 15 mutations present in
 fewer than 0.5% of isolates are removed, leaving 64 predictors (see the
 example below and
-[`vignette("hiv-example", package = "ptbreg")`](https://jminnier.github.io/ptb-beta-paper/articles/hiv-example.md)).
+[`vignette("hiv-example", package = "ptbreg")`](https://jessicaminnier.com/ptb-beta-paper/articles/hiv-example.md)).
 
 ## References
 

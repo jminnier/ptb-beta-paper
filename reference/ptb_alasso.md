@@ -4,9 +4,9 @@ Fits the adaptive lasso (ALASSO) to the data and approximates its
 sampling distribution with the perturbation method of Minnier, Tian and
 Cai (2011). The returned object holds the perturbed estimates, from
 which
-[`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md)
+[`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md)
 and
-[`simultaneous_cr()`](https://jminnier.github.io/ptb-beta-paper/reference/simultaneous_cr.md)
+[`simultaneous_cr()`](https://jessicaminnier.com/ptb-beta-paper/reference/simultaneous_cr.md)
 build confidence regions.
 
 ## Usage
@@ -79,7 +79,7 @@ ptb_alasso(
 - ...:
 
   Further arguments passed to
-  [`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md),
+  [`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md),
   e.g. `nlambda`, `lambda_min_ratio`, `ridge_lambda`.
 
 ## Value
@@ -89,7 +89,7 @@ An object of class `"ptbreg"`: a list with components
 - `fit`:
 
   The
-  [`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md)
+  [`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md)
   object for the original data.
 
 - `coefficients`:
@@ -119,7 +119,7 @@ An object of class `"ptbreg"`: a list with components
 - `thresholds`:
 
   List with `p_low` and `p_high_star`, from
-  [`p0_thresholds()`](https://jminnier.github.io/ptb-beta-paper/reference/p0_thresholds.md).
+  [`p0_thresholds()`](https://jessicaminnier.com/ptb-beta-paper/reference/p0_thresholds.md).
 
 - `n`, `B`, `call`, `failed`:
 
@@ -143,7 +143,7 @@ For \\m = 1, \dots, B\\:
     \\\hat\beta^\*\_m\\.
 
 Both steps are carried out by
-[`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md)
+[`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md)
 with `weights = G`. The conditional distribution of \\\hat\beta^\* -
 \hat\beta\\ given the data approximates the distribution of
 \\\hat\beta - \beta_0\\, including the positive probability that a
@@ -151,7 +151,7 @@ coefficient is estimated as exactly zero.
 
 The thresholds \\\hat p\_{low}\\ and \\\hat p^\*\_{high}\\ used by the
 confidence regions are computed from the original fit with
-[`p0_thresholds()`](https://jminnier.github.io/ptb-beta-paper/reference/p0_thresholds.md).
+[`p0_thresholds()`](https://jessicaminnier.com/ptb-beta-paper/reference/p0_thresholds.md).
 
 ## Reproducibility and parallel computing
 
@@ -178,12 +178,12 @@ Statistical Association*, 106(496), 1371-1382.
 
 ## See also
 
-[`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md),
-[`simultaneous_cr()`](https://jminnier.github.io/ptb-beta-paper/reference/simultaneous_cr.md),
-[`bias_correct()`](https://jminnier.github.io/ptb-beta-paper/reference/bias_correct.md),
-[`asym_se()`](https://jminnier.github.io/ptb-beta-paper/reference/asym_se.md),
-[`summary.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/ptbreg-methods.md),
-[`plot.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/plot.ptbreg.md).
+[`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md),
+[`simultaneous_cr()`](https://jessicaminnier.com/ptb-beta-paper/reference/simultaneous_cr.md),
+[`bias_correct()`](https://jessicaminnier.com/ptb-beta-paper/reference/bias_correct.md),
+[`asym_se()`](https://jessicaminnier.com/ptb-beta-paper/reference/asym_se.md),
+[`summary.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptbreg-methods.md),
+[`plot.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/plot.ptbreg.md).
 
 ## Examples
 

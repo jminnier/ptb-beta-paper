@@ -26,12 +26,12 @@ plot(
 - x:
 
   A `"ptbreg"` object from
-  [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md).
+  [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md).
 
 - types:
 
   Region types to draw, from those accepted by
-  [`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md).
+  [`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md).
   Each type is drawn with a small vertical offset.
 
 - level:
@@ -50,7 +50,7 @@ plot(
 
   If `TRUE`, shade the coefficients whose CR\\^{Sim}\\ simultaneous
   region
-  ([`simultaneous_cr()`](https://jminnier.github.io/ptb-beta-paper/reference/simultaneous_cr.md))
+  ([`simultaneous_cr()`](https://jessicaminnier.com/ptb-beta-paper/reference/simultaneous_cr.md))
   excludes zero.
 
 - main, xlab:

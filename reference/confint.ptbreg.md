@@ -2,7 +2,7 @@
 
 Builds marginal \\(1-\alpha)\\ confidence regions for each coefficient
 from the perturbed estimates in a
-[`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md)
+[`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md)
 fit (Minnier, Tian and Cai 2011, Section 2), or from the comparison
 methods used in the paper.
 
@@ -25,7 +25,7 @@ confint(
 - object:
 
   A `"ptbreg"` object from
-  [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md).
+  [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md).
 
 - parm:
 
@@ -43,7 +43,7 @@ confint(
 
   If `TRUE`, shift the `"normal"`, `"hdr"` or `"quantile"` region of
   each nonzero coefficient by its estimated bias from
-  [`bias_correct()`](https://jminnier.github.io/ptb-beta-paper/reference/bias_correct.md).
+  [`bias_correct()`](https://jessicaminnier.com/ptb-beta-paper/reference/bias_correct.md).
   The point \\\\0\\\\ is not shifted.
 
 - ...:
@@ -135,12 +135,12 @@ Let \\\hat P\_{0j}\\ be the proportion of perturbed estimates
   CR\\^{Asym}\\: \\\hat\beta_j \pm z\_{1-\alpha/2}\\\mathrm{se}\_j\\
   with the local quadratic approximation sandwich standard error of
   equation (2)
-  ([`asym_se()`](https://jminnier.github.io/ptb-beta-paper/reference/asym_se.md));
+  ([`asym_se()`](https://jessicaminnier.com/ptb-beta-paper/reference/asym_se.md));
   it is \\\\0\\\\ when \\\hat\beta_j = 0\\.
 
 Here \\\hat p\_{high} = \min(\hat p^\*\_{high}, 1-\alpha)\\ and \\\hat
 p\_{low}\\ come from
-[`p0_thresholds()`](https://jminnier.github.io/ptb-beta-paper/reference/p0_thresholds.md).
+[`p0_thresholds()`](https://jessicaminnier.com/ptb-beta-paper/reference/p0_thresholds.md).
 When \\\hat p\_{low} \< \alpha\\, the rule for \\\hat P\_{0j} \<
 \alpha\\ takes precedence.
 
@@ -156,7 +156,7 @@ Hyndman, R. J. (1996). Computing and graphing highest density regions.
 
 ## See also
 
-[`simultaneous_cr()`](https://jminnier.github.io/ptb-beta-paper/reference/simultaneous_cr.md)
+[`simultaneous_cr()`](https://jessicaminnier.com/ptb-beta-paper/reference/simultaneous_cr.md)
 for simultaneous regions.
 
 ## Examples

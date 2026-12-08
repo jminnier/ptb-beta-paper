@@ -4,7 +4,7 @@ Computes the local quadratic approximation (LQA) sandwich standard
 errors of Fan and Li (2001) and Zou (2006), equation (2) of Minnier,
 Tian and Cai (2011). These are the comparison standard errors behind the
 `"asym"` regions of
-[`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md).
+[`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md).
 They are zero for coefficients estimated as zero, which is the
 shortcoming the perturbation method addresses.
 
@@ -19,9 +19,9 @@ asym_se(object, sigma2 = NULL)
 - object:
 
   A `"ptbreg"` object from
-  [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md)
+  [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md)
   or an `"alasso_fit"` object from
-  [`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md).
+  [`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md).
 
 - sigma2:
 
@@ -36,7 +36,7 @@ Named vector of standard errors (0 where \\\hat\beta_j = 0\\).
 ## Details
 
 For the least-squares objective of
-[`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md)
+[`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md)
 and the active set \\\hat A = \\j: \hat\beta_j \ne 0\\\\,
 \$\$\widehat{\mathrm{cov}}(\hat\beta\_{\hat A}) = \hat\sigma^2 (X\_{\hat
 A}^TX\_{\hat A} + \Sigma\_\lambda)^{-1} X\_{\hat A}^TX\_{\hat A}

@@ -17,29 +17,29 @@ zero.
 
 ## Main functions
 
-- [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md):
+- [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md):
 
   Fit the adaptive lasso and draw perturbation samples.
 
-- [`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md):
+- [`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md):
 
   Marginal regions: highest density (HDR), normal, quantile, and the OLS
   and sandwich comparisons.
 
-- [`simultaneous_cr()`](https://jminnier.github.io/ptb-beta-paper/reference/simultaneous_cr.md):
+- [`simultaneous_cr()`](https://jessicaminnier.com/ptb-beta-paper/reference/simultaneous_cr.md):
 
   Simultaneous regions: Sim, SimHDR, SimOLS.
 
-- [`bias_correct()`](https://jminnier.github.io/ptb-beta-paper/reference/bias_correct.md):
+- [`bias_correct()`](https://jessicaminnier.com/ptb-beta-paper/reference/bias_correct.md):
 
   Bias-corrected estimates.
 
-- [`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md):
+- [`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md):
 
   A single adaptive lasso fit with BIC tuning.
 
-- [`plot.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/plot.ptbreg.md),
-  [`summary.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/ptbreg-methods.md):
+- [`plot.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/plot.ptbreg.md),
+  [`summary.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptbreg-methods.md):
 
   Display results.
 
@@ -56,7 +56,7 @@ Useful links:
 
 - <https://github.com/jminnier/ptb-beta-paper>
 
-- <https://jminnier.github.io/ptb-beta-paper/>
+- <https://jessicaminnier.com/ptb-beta-paper/>
 
 - Report bugs at <https://github.com/jminnier/ptb-beta-paper/issues>
 

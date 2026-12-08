@@ -42,7 +42,7 @@ alasso_fit(
 
   Optional nonnegative case weights of length n. `NULL` (default) means
   all weights equal 1.
-  [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md)
+  [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md)
   passes the perturbation weights \\G_i\\ here.
 
 - family:
@@ -141,7 +141,7 @@ An object of class `"alasso_fit"`, a list with components
 ## Details
 
 This is the building block of
-[`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md):
+[`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md):
 the same function is called once on the original data and once for every
 perturbation, with `weights` set to the perturbation weights \\G_i\\.
 Both the initial estimate and \\\lambda\\ are recomputed from the
@@ -193,7 +193,7 @@ approximation. *Journal of the American Statistical Association*,
 
 ## See also
 
-[`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md)
+[`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md)
 for perturbation inference built on this fit.
 
 ## Examples

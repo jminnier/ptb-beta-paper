@@ -1,7 +1,7 @@
 # Methods for perturbation adaptive lasso fits
 
 Print, summarize and extract results from a
-[`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md)
+[`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md)
 fit.
 
 ## Usage
@@ -39,7 +39,7 @@ nobs(object, ...)
 - object, x:
 
   A `"ptbreg"` object from
-  [`ptb_alasso()`](https://jminnier.github.io/ptb-beta-paper/reference/ptb_alasso.md).
+  [`ptb_alasso()`](https://jessicaminnier.com/ptb-beta-paper/reference/ptb_alasso.md).
 
 - level:
 
@@ -60,9 +60,9 @@ intercept and coefficients,
 coefficient, the adaptive lasso estimate, the OLS initial estimate, the
 perturbation standard error \\\hat\sigma^\*\_j\\, the sandwich standard
 error
-([`asym_se()`](https://jminnier.github.io/ptb-beta-paper/reference/asym_se.md)),
+([`asym_se()`](https://jessicaminnier.com/ptb-beta-paper/reference/asym_se.md)),
 \\\hat P\_{0j}\\, and the normal and HDR regions from
-[`confint.ptbreg()`](https://jminnier.github.io/ptb-beta-paper/reference/confint.ptbreg.md).
+[`confint.ptbreg()`](https://jessicaminnier.com/ptb-beta-paper/reference/confint.ptbreg.md).
 A coefficient is flagged as significant (`*`) when its HDR region
 excludes zero.
 

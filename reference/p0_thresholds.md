@@ -10,9 +10,9 @@ and Appendix A.2): \$\$\hat p\_{low} =
 paper's univariate derivation (Appendix A.2) a coefficient is set to
 zero when its squared initial estimate is below \\\lambda_n\\, which
 corresponds to \\n\lambda_n = \lambda\\ on the scale of
-[`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md).
+[`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md).
 So `lambda` here is the value returned by
-[`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md).
+[`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md).
 
 ## Usage
 
@@ -25,7 +25,7 @@ p0_thresholds(lambda, sigma2, level = NULL)
 - lambda:
 
   Selected tuning parameter, on the scale of
-  [`alasso_fit()`](https://jminnier.github.io/ptb-beta-paper/reference/alasso_fit.md).
+  [`alasso_fit()`](https://jessicaminnier.com/ptb-beta-paper/reference/alasso_fit.md).
 
 - sigma2:
 
